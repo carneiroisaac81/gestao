@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<meta charset='UTF-8'>
+</head>
+<body style='background-color:white; margin:0; padding:10px;'>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Financeira - Categorias</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Roboto, sans-serif; padding: 16px; padding-bottom: 80px; }
+        
+        .nav-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .nav-top h1 { font-size: 20px; color: #38bdf8; font-weight: bold; }
+        
+        .form-card { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 16px; margin-bottom: 20px; }
+        .form-card h3 { font-size: 15px; color: #38bdf8; margin-bottom: 12px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+        .form-control { width: 100%; padding: 10px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-size: 14px; outline: none; }
+        .form-control:focus { border-color: #0284c7; }
+        
+        .btn-salvar { width: 100%; background: #0284c7; color: white; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        
+        .cat-card { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 16px; margin-bottom: 12px; }
+        .cat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .cat-title { font-size: 14px; font-weight: bold; color: white; }
+        .cat-limite { font-size: 12px; color: #94a3b8; }
+        
+        .progress-bar { width: 100%; background: #0f172a; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 6px; }
+        .progress-fill { height: 100%; background: #38bdf8; width: 0%; transition: width 0.3s; }
+        
+        .btn-del { background: transparent; border: none; color: #ef4444; font-size: 14px; cursor: pointer; }
+        
+        .menu-bottom { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; display: flex; justify-space-around; padding: 10px 0; }
+        .menu-btn { background: none; border: none; color: #94a3b8; font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .menu-btn.active { color: #38bdf8; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="nav-top">
+        <h1>Categorias e Teto de Gastos</h1>
+        <span style="font-size: 12px; color: #94a3b8;">Tela 2 de 5</span>
+    </div>
+
+    <div class="form-card">
+        <h3>Nova Categoria de Gastos</h3>
+        <div class="form-group">
+            <label for="nomeCat">Nome da Categoria</label>
+            <input type="text" id="nomeCat" class="form-control" placeholder="Ex: Alimentação, Transporte, Lazer">
+        </div>
+        <div class="form-group">
+            <label for="tetoCat">Teto Limite Mensal (R$)</label>
+            <input type="number" id="tetoCat" step="0.01" class="form-control" placeholder="Ex: 500.00">
+        </div>
+        <button class="btn-salvar" onclick="adicionarCategoria()">Cadastrar Categoria</button>
+    </div>
+
+    <h3 style="font-size: 15px; color: #38bdf8; margin-bottom: 12px;">Categorias Ativas</h3>
+    <div id="listaCategorias">
+        <div style="text-align: center; color: #64748b; font-size: 12px; padding: 10px;">Nenhuma categoria configurada.</div>
+    </div>
+
+    <div class="menu-bottom">
+        <button class="menu-btn" onclick="navegar('interface')">🏠 Início</button>
+        <button class="menu-btn active" onclick="navegar('categorias')">📁 Categorias</button>
+        <button class="menu-btn" onclick="navegar('relatorio')">📊 Relatórios</button>
+        <button class="menu-btn" onclick="navegar('metas')">🎯 Metas</button>
+        <button class="menu-btn" onclick="navegar('config')">⚙️ Ajustes</button>
+    </div>
+
+    <script>
+        let categorias = JSON.parse(localStorage.getItem('fin_categorias') || '[{"id":1, "nome":"Alimentação", "teto":1000}, {"id":2, "nome":"Transporte", "teto":400}]');
+
+        function adicionarCategoria() {
+            const nome = document.getElementById('nomeCat').value.trim();
+            const teto = parseFloat(document.getElementById('tetoCat').value);
+
+            if (!nome || isNaN(teto) || teto <= 0) {
+                alert('Informe um nome e um teto limite válido!');
+                return;
+            }
+
+            const novaCat = { id: Date.now(), nome: nome, teto: teto };
+            categorias.push(novaCat);
+            localStorage.setItem('fin_categorias', JSON.stringify(categorias));
+
+            document.getElementById('nomeCat').value = '';
+            document.getElementById('tetoCat').value = '';
+
+            atualizar();
+
+            if (window.IsaacBridge) {
+                IsaacBridge.postMessage(JSON.stringify({ 'acao': 'salvar_categoria', 'valor': `${nome}|${teto}` }));
+            }
+        }
+
+        function removerCat(id) {
+            categorias = categorias.filter(c => c.id !== id);
+            localStorage.setItem('fin_categorias', JSON.stringify(categorias));
+            atualizar();
+        }
+
+        function atualizar() {
+            const container = document.getElementById('listaCategorias');
+            if (categorias.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #64748b; font-size: 12px; padding: 10px;">Nenhuma categoria configurada.</div>';
+                return;
+            }
+
+            let html = '';
+            categorias.forEach(cat => {
+                html += `
+                    <div class="cat-card">
+                        <div class="cat-header">
+                            <span class="cat-title">${cat.nome}</span>
+                            <div>
+                                <span class="cat-limite">Teto: R$ ${cat.teto.toFixed(2)}</span>
+                                <button class="btn-del" onclick="removerCat(${cat.id})" style="margin-left: 8px;">✕</button>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 35%;"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function navegar(tela) {
+            if (window.IsaacBridge) {
+                IsaacBridge.postMessage(JSON.stringify({ 'acao': 'ir_tela', 'valor': tela }));
+            }
+        }
+
+        atualizar();
+    </script>
+</body>
+</html>
+</body>
+</html>
