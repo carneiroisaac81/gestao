@@ -13,79 +13,140 @@
     <title>Gestão Financeira - Metas</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; }
-        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-        .header h1 { font-size: 20px; color: #38bdf8; }
-        .btn-voltar { background: #334155; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Roboto, sans-serif; padding: 16px; padding-bottom: 80px; }
         
-        .lista-metas { display: flex; flex-direction: column; gap: 15px; }
-        .card-meta { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; }
-        .meta-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .meta-topo h4 { font-size: 16px; color: #f8fafc; }
-        .meta-topo span { font-size: 13px; font-weight: bold; color: #10b981; }
+        .nav-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .nav-top h1 { font-size: 20px; color: #38bdf8; font-weight: bold; }
         
-        .progresso-bg { background: #334155; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
-        .progresso-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #10b981); border-radius: 6px; }
+        .form-card { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 16px; margin-bottom: 20px; }
+        .form-card h3 { font-size: 15px; color: #38bdf8; margin-bottom: 12px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+        .form-control { width: 100%; padding: 10px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-size: 14px; outline: none; }
+        .form-control:focus { border-color: #0284c7; }
         
-        .meta-detalhe { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
+        .btn-salvar { width: 100%; background: #0284c7; color: white; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        
+        .meta-card { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 16px; margin-bottom: 12px; }
+        .meta-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .meta-title { font-size: 14px; font-weight: bold; color: white; }
+        .meta-valor { font-size: 12px; color: #94a3b8; }
+        
+        .progress-bar { width: 100%; background: #0f172a; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 8px; }
+        .progress-fill { height: 100%; background: #4ade80; width: 0%; transition: width 0.3s; }
+        
+        .btn-del { background: transparent; border: none; color: #ef4444; font-size: 14px; cursor: pointer; }
+        
+        .menu-bottom { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; display: flex; justify-content: space-around; padding: 10px 0; }
+        .menu-btn { background: none; border: none; color: #94a3b8; font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .menu-btn.active { color: #38bdf8; font-weight: bold; }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>Metas Financeiras</h1>
-        <button class="btn-voltar" onclick="voltar()">Voltar</button>
+    <div class="nav-top">
+        <h1>Metas de Economia</h1>
+        <span style="font-size: 12px; color: #94a3b8;">Tela 4 de 5</span>
     </div>
 
-    <div class="lista-metas">
-        <div class="card-meta">
-            <div class="meta-topo">
-                <h4>Reserva de Emergência</h4>
-                <span>75%</span>
-            </div>
-            <div class="progresso-bg">
-                <div class="progresso-fill" style="width: 75%;"></div>
-            </div>
-            <div class="meta-detalhe">
-                <span>Atual: R$ 15.000,00</span>
-                <span>Meta: R$ 20.000,00</span>
-            </div>
+    <div class="form-card">
+        <h3>Nova Meta Financeira</h3>
+        <div class="form-group">
+            <label for="tituloMeta">Objetivo</label>
+            <input type="text" id="tituloMeta" class="form-control" placeholder="Ex: Viagem, Reserva de Emergência">
         </div>
+        <div class="form-group">
+            <label for="valorAlvo">Valor Alvo (R$)</label>
+            <input type="number" id="valorAlvo" step="0.01" class="form-control" placeholder="Ex: 5000.00">
+        </div>
+        <div class="form-group">
+            <label for="valorAtual">Valor Atual Economizado (R$)</label>
+            <input type="number" id="valorAtual" step="0.01" class="form-control" placeholder="Ex: 1200.00">
+        </div>
+        <button class="btn-salvar" onclick="adicionarMeta()">Criar Meta</button>
+    </div>
 
-        <div class="card-meta">
-            <div class="meta-topo">
-                <h4>Viagem de Férias</h4>
-                <span>40%</span>
-            </div>
-            <div class="progresso-bg">
-                <div class="progresso-fill" style="width: 40%;"></div>
-            </div>
-            <div class="meta-detalhe">
-                <span>Atual: R$ 3.200,00</span>
-                <span>Meta: R$ 8.000,00</span>
-            </div>
-        </div>
+    <h3 style="font-size: 15px; color: #38bdf8; margin-bottom: 12px;">Minhas Metas</h3>
+    <div id="listaMetas">
+        <div style="text-align: center; color: #64748b; font-size: 12px; padding: 10px;">Nenhuma meta cadastrada.</div>
+    </div>
 
-        <div class="card-meta">
-            <div class="meta-topo">
-                <h4>Novo Computador</h4>
-                <span>90%</span>
-            </div>
-            <div class="progresso-bg">
-                <div class="progresso-fill" style="width: 90%;"></div>
-            </div>
-            <div class="meta-detalhe">
-                <span>Atual: R$ 6.300,00</span>
-                <span>Meta: R$ 7.000,00</span>
-            </div>
-        </div>
+    <div class="menu-bottom">
+        <button class="menu-btn" onclick="navegar('interface')">🏠 Início</button>
+        <button class="menu-btn" onclick="navegar('categorias')">📁 Categorias</button>
+        <button class="menu-btn" onclick="navegar('relatorio')">📊 Relatórios</button>
+        <button class="menu-btn active" onclick="navegar('metas')">🎯 Metas</button>
+        <button class="menu-btn" onclick="navegar('config')">⚙️ Ajustes</button>
     </div>
 
     <script>
-        function voltar() {
+        let metas = JSON.parse(localStorage.getItem('fin_metas') || '[{"id":1, "titulo":"Viagem de Férias", "alvo":3000, "atual":1500}]');
+
+        function adicionarMeta() {
+            const titulo = document.getElementById('tituloMeta').value.trim();
+            const alvo = parseFloat(document.getElementById('valorAlvo').value);
+            const atual = parseFloat(document.getElementById('valorAtual').value) || 0;
+
+            if (!titulo || isNaN(alvo) || alvo <= 0) {
+                alert('Preencha um objetivo e um valor alvo válido!');
+                return;
+            }
+
+            const novaMeta = { id: Date.now(), titulo: titulo, alvo: alvo, atual: atual };
+            metas.push(novaMeta);
+            localStorage.setItem('fin_metas', JSON.stringify(metas));
+
+            document.getElementById('tituloMeta').value = '';
+            document.getElementById('valorAlvo').value = '';
+            document.getElementById('valorAtual').value = '';
+
+            atualizar();
+
             if (window.IsaacBridge) {
-                IsaacBridge.postMessage(JSON.stringify({'acao': 'ir_tela', 'valor': 'interface'}));
+                IsaacBridge.postMessage(JSON.stringify({ 'acao': 'salvar_meta', 'valor': `${titulo}|${alvo}|${atual}` }));
             }
         }
+
+        function removerMeta(id) {
+            metas = metas.filter(m => m.id !== id);
+            localStorage.setItem('fin_metas', JSON.stringify(metas));
+            atualizar();
+        }
+
+        function atualizar() {
+            const container = document.getElementById('listaMetas');
+            if (metas.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #64748b; font-size: 12px; padding: 10px;">Nenhuma meta cadastrada.</div>';
+                return;
+            }
+
+            let html = '';
+            metas.forEach(meta => {
+                const pct = Math.min(100, Math.round((meta.atual / meta.alvo) * 100));
+                html += `
+                    <div class="meta-card">
+                        <div class="meta-header">
+                            <span class="meta-title">${meta.titulo}</span>
+                            <div>
+                                <span class="meta-valor">R$ ${meta.atual.toFixed(2)} / R$ ${meta.alvo.toFixed(2)} (${pct}%)</span>
+                                <button class="btn-del" onclick="removerMeta(${meta.id})" style="margin-left: 8px;">✕</button>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${pct}%;"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function navegar(tela) {
+            if (window.IsaacBridge) {
+                IsaacBridge.postMessage(JSON.stringify({ 'acao': 'ir_tela', 'valor': tela }));
+            }
+        }
+
+        atualizar();
     </script>
 </body>
 </html>
