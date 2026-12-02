@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<meta charset='UTF-8'>
+</head>
+<body style='background-color:white; margin:0; padding:10px;'>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Financeira - Gráficos</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; }
+        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+        .header h1 { font-size: 20px; color: #38bdf8; }
+        .btn-voltar { background: #334155; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+        
+        .card-grafico { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+        .card-grafico h3 { font-size: 16px; color: #38bdf8; margin-bottom: 15px; }
+        
+        .cat-item { margin-bottom: 15px; }
+        .cat-info { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+        .cat-bar-bg { background: #334155; height: 10px; border-radius: 5px; overflow: hidden; }
+        .cat-bar-fill { height: 100%; border-radius: 5px; }
+        
+        .fill-1 { width: 45%; background: #ef4444; }
+        .fill-2 { width: 25%; background: #f59e0b; }
+        .fill-3 { width: 18%; background: #3b82f6; }
+        .fill-4 { width: 12%; background: #10b981; }
+
+        #area_grafico { width: 100%; min-height: 180px; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Relatórios e Gráficos</h1>
+        <button class="btn-voltar" onclick="voltar()">Voltar</button>
+    </div>
+
+    <div class="card-grafico">
+        <h3>Despesas por Categoria</h3>
+        
+        <div class="cat-item">
+            <div class="cat-info">
+                <span>Alimentação e Mercado</span>
+                <span>45% (R$ 1.732,50)</span>
+            </div>
+            <div class="cat-bar-bg">
+                <div class="cat-bar-fill fill-1"></div>
+            </div>
+        </div>
+
+        <div class="cat-item">
+            <div class="cat-info">
+                <span>Moradia e Contas</span>
+                <span>25% (R$ 962,50)</span>
+            </div>
+            <div class="cat-bar-bg">
+                <div class="cat-bar-fill fill-2"></div>
+            </div>
+        </div>
+
+        <div class="cat-item">
+            <div class="cat-info">
+                <span>Transporte</span>
+                <span>18% (R$ 693,00)</span>
+            </div>
+            <div class="cat-bar-bg">
+                <div class="cat-bar-fill fill-3"></div>
+            </div>
+        </div>
+
+        <div class="cat-item">
+            <div class="cat-info">
+                <span>Lazer e Outros</span>
+                <span>12% (R$ 462,00)</span>
+            </div>
+            <div class="cat-bar-bg">
+                <div class="cat-bar-fill fill-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-grafico">
+        <h3>Evolução Mensal</h3>
+        <div id="area_grafico">
+            <p style="color: #94a3b8; font-size: 14px;">Balanço positivo de +67% este mês.</p>
+        </div>
+    </div>
+
+    <script>
+        function voltar() {
+            if (window.IsaacBridge) {
+                IsaacBridge.postMessage(JSON.stringify({'acao': 'ir_tela', 'valor': 'interface'}));
+            }
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
