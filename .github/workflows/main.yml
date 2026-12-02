@@ -1,3 +1,4 @@
+
 name: Compilar APK IsaacX
 
 on:
@@ -6,13 +7,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      LINT_PRINT_STACKTRACE: "true"
 
     steps:
       - name: Checkout do codigo
         uses: actions/checkout@v4
 
       - name: Setup Java
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -20,8 +25,16 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.29.3'
           channel: 'stable'
-          
+          cache: true
+
+      - name: Verificar versoes
+        run: |
+          java -version
+          flutter --version
+          flutter doctor -v
+
       - name: Verificar se o projeto usa Unity
         id: checar_unity
         run: |
@@ -41,32 +54,30 @@ jobs:
 
       - name: Inicializar Plataforma Android
         run: |
-          flutter create --org com.isaacx --project-name gestofinanceira --no-pub --platforms=android .
-          git checkout . || true
-          mkdir -p android/app/src/main/kotlin
-          find android/app/src/main/kotlin -type f -name "*.kt" ! -path "*/com/isaacx/gestofinanceira/*" -exec rm -f {} + || true
+          if [ ! -d "android" ]; then
+            flutter create --org com.isaacx --project-name gestofinanceira --no-pub --platforms=android .
+          fi
 
-      - name: Baixar Dependencias do Projeto
+      - name: Limpar compilacao anterior
+        run: flutter clean
+
+      - name: Baixar Dependencias
         run: |
           if [ "${{ steps.checar_unity.outputs.precisa_unity }}" == "false" ]; then
             sed -i '/flutter_unity_widget/d' pubspec.yaml
           fi
           flutter pub get
 
-      - name: Configurar SDKs do Android
-        run: |
-          flutter pub get
-          echo "flutter.compileSdkVersion=34" >> android/local.properties
-          echo "flutter.targetSdkVersion=34" >> android/local.properties
-          echo "flutter.minSdkVersion=23" >> android/local.properties
+      - name: Gerar Icones Oficiais
+        run: dart run flutter_launcher_icons
 
-      - name: Gerar Icones Oficiais e Construir APK
-        run: |
-          dart run flutter_launcher_icons
-          flutter build apk --release
+      - name: Construir APK
+        run: flutter build apk --release --verbose
 
       - name: Upload do APK
         uses: actions/upload-artifact@v4
         with:
           name: IsaacX-App
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
