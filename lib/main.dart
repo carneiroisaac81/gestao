@@ -34,7 +34,7 @@ class TelaPrincipal extends StatefulWidget {
 class _TelaPrincipalState extends State<TelaPrincipal> {
   late final WebViewController _controller;
 
-  final String rawJsonScripts = '''{"logica.iscript": "entrada = input()\\n\\nif '|' in entrada:\\n    acao, valor = entrada.split('|', 1)\\n    if acao == 'ir_tela':\\n        print(f'mudar_tela:{valor}')\\n    elif acao == 'nav_interface':\\n        print('mudar_tela:interface')\\nelse:\\n    if 'extrato' in entrada:\\n        print('mudar_tela:extrato')\\n    elif 'interface' in entrada:\\n        print('mudar_tela:interface')\\n    elif 'grafico' in entrada:\\n        print('mudar_tela:grafico')\\n    elif 'metas' in entrada:\\n        print('mudar_tela:metas')\\n    elif 'config' in entrada:\\n        print('mudar_tela:config')", "backend.iserver": "print(\\"\\ud83d\\uddc4\\ufe0f Servidor de Banco de Dados pronto.\\")\\n "}''';
+  final String rawJsonScripts = '''{"logica.iscript": "entrada = input()\\nif '|' in entrada:\\n    acao, valor = entrada.split('|', 1)\\n    if acao == 'ir_tela':\\n        print(f'mudar_tela:{valor}')\\n    elif acao == 'nav_interface':\\n        print('mudar_tela:interface')\\n    elif acao == 'salvar_lancamento':\\n        dados = valor.split('|')\\n        if len(dados) == 3:\\n            item_desc = dados[0]\\n            item_val = dados[1]\\n            item_tipo = dados[2]\\n            print(f'info:Lancamento registrado: {item_desc} - R\$ {item_val} ({item_tipo})')\\n    elif acao == 'salvar_categoria':\\n        dados = valor.split('|')", "backend.iserver": "print(\\"\\ud83d\\uddc4\\ufe0f Servidor de Banco de Dados pronto.\\")\\n "}''';
   late final Map<String, dynamic> arquivosLogica;
   String telaAtual = "interface";
   
