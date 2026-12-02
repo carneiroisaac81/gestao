@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<meta charset='UTF-8'>
+</head>
+<body style='background-color:white; margin:0; padding:10px;'>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Financeira - Configurações</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; }
+        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+        .header h1 { font-size: 20px; color: #38bdf8; }
+        .btn-voltar { background: #334155; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+        
+        .secao-config { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; margin-bottom: 15px; }
+        .secao-config h3 { font-size: 15px; color: #38bdf8; margin-bottom: 12px; }
+        
+        .opcoes-lista { display: flex; flex-direction: column; gap: 12px; }
+        .opcao-item { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #f8fafc; }
+        
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #334155; transition: .3s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+        input:checked + .slider { background-color: #0284c7; }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .btn-perigo { width: 100%; background: #ef4444; color: white; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Configurações</h1>
+        <button class="btn-voltar" onclick="voltar()">Voltar</button>
+    </div>
+
+    <div class="secao-config">
+        <h3>Preferências da Conta</h3>
+        <div class="opcoes-lista">
+            <div class="opcao-item">
+                <span>Notificações Push</span>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="opcao-item">
+                <span>Modo Escuro</span>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="opcao-item">
+                <span>Autenticação Biométrica</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="secao-config">
+        <h3>Moeda e Região</h3>
+        <div class="opcoes-lista">
+            <div class="opcao-item">
+                <span>Moeda Principal</span>
+                <span style="color: #94a3b8;">BRL (R$)</span>
+            </div>
+            <div class="opcao-item">
+                <span>Idioma</span>
+                <span style="color: #94a3b8;">Português (BR)</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="secao-config">
+        <h3>Dados e Privacidade</h3>
+        <button class="btn-perigo" onclick="voltar()">Sair da Conta</button>
+    </div>
+
+    <script>
+        function voltar() {
+            if (window.IsaacBridge) {
+                IsaacBridge.postMessage(JSON.stringify({'acao': 'ir_tela', 'valor': 'interface'}));
+            }
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
