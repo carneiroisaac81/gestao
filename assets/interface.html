@@ -10,81 +10,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestão Financeira - Dashboard</title>
+    <title>Gestão Financeira - Início</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; }
-        .header { text-align: center; margin-bottom: 25px; }
-        .header h1 { font-size: 24px; color: #38bdf8; }
-        .header p { color: #94a3b8; font-size: 14px; margin-top: 4px; }
+        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Roboto, sans-serif; padding: 16px; padding-bottom: 80px; }
         
-        .card-saldo { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 16px; padding: 20px; text-align: center; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-        .card-saldo span { font-size: 14px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
-        .card-saldo h2 { font-size: 32px; color: #10b981; margin-top: 5px; }
+        .nav-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .nav-top h1 { font-size: 20px; color: #38bdf8; font-weight: bold; }
         
-        .grid-resumo { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
-        .box-resumo { background: #1e293b; border-radius: 12px; padding: 15px; border: 1px solid #334155; }
-        .box-resumo.entradas h3 { color: #10b981; font-size: 14px; }
-        .box-resumo.saidas h3 { color: #ef4444; font-size: 14px; }
-        .box-resumo p { font-size: 18px; font-weight: bold; margin-top: 5px; }
+        .card-saldo { background: linear-gradient(135deg, #0284c7, #0f766e); padding: 20px; border-radius: 16px; margin-bottom: 20px; box-shadow: 0 8px 16px rgba(0,0,0,0.3); }
+        .card-saldo span { font-size: 12px; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.5px; display: block; }
+        .card-saldo h2 { font-size: 32px; font-weight: 700; margin-top: 4px; }
         
-        .menu-navegacao { display: flex; flex-direction: column; gap: 12px; }
-        .btn-menu { background: #334155; color: #f8fafc; border: none; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: background 0.2s; }
-        .btn-menu:active { background: #0284c7; }
-        .btn-menu.ativo { background: #0284c7; }
+        .resumo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+        .resumo-box { background: rgba(15, 23, 42, 0.4); padding: 10px; border-radius: 10px; }
+        .resumo-box p { font-size: 11px; opacity: 0.8; }
+        .resumo-box h4 { font-size: 15px; margin-top: 2px; font-weight: 600; }
+        .val-receita { color: #4ade80; }
+        .val-despesa { color: #f87171; }
+        
+        .form-card { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 16px; margin-bottom: 20px; }
+        .form-card h3 { font-size: 15px; color: #38bdf8; margin-bottom: 12px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+        .form-control { width: 100%; padding: 10px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-size: 14px; outline: none; }
+        .form-control:focus { border-color: #0284c7; }
+        
+        .botoes-tipo { display: flex; gap: 10px; margin-bottom: 12px; }
+        .btn-tipo { flex: 1; padding: 10px; border: 1px solid #334155; background: #0f172a; color: #94a3b8; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold; }
+        .btn-tipo.active-receita { background: #166534; border-color: #22c55e; color: white; }
+        .btn-tipo.active-despesa { background: #991b1b; border-color: #ef4444; color: white; }
+        
+        .btn-salvar { width: 100%; background: #0284c7; color: white; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        
+        .historico-card { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 16px; }
+        .historico-card h3 { font-size: 15px; color: #38bdf8; margin-bottom: 12px; }
+        .lista-transacoes { display: flex; flex-direction: column; gap: 8px; }
+        .item-transacao { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 12px; border-radius: 10px; border-left: 4px solid #334155; }
+        .item-transacao.receita { border-left-color: #22c55e; }
+        .item-transacao.despesa { border-left-color: #ef4444; }
+        .info-transacao h5 { font-size: 13px; color: white; }
+        .info-transacao span { font-size: 10px; color: #94a3b8; }
+        .valor-transacao { font-size: 13px; font-weight: bold; }
+        .btn-del { background: transparent; border: none; color: #64748b; font-size: 16px; cursor: pointer; margin-left: 8px; }
+        
+        .menu-bottom { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; display: flex; justify-content: space-around; padding: 10px 0; }
+        .menu-btn { background: none; border: none; color: #94a3b8; font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .menu-btn.active { color: #38bdf8; font-weight: bold; }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>Financeiro Pro</h1>
-        <p>Visão Geral das Suas Finanças</p>
+    <div class="nav-top">
+        <h1>FinanceApp</h1>
+        <span style="font-size: 12px; color: #94a3b8;">Tela 1 de 5</span>
     </div>
 
     <div class="card-saldo">
-        <span>Saldo Total</span>
-        <h2>R$ 8.450,00</h2>
+        <span>Saldo Atual</span>
+        <h2 id="saldoTotal">R$ 0,00</h2>
+        <div class="resumo-grid">
+            <div class="resumo-box">
+                <p>Entradas</p>
+                <h4 class="val-receita" id="totalReceitas">+ R$ 0,00</h4>
+            </div>
+            <div class="resumo-box">
+                <p>Saídas</p>
+                <h4 class="val-despesa" id="totalDespesas">- R$ 0,00</h4>
+            </div>
+        </div>
     </div>
 
-    <div class="grid-resumo">
-        <div class="box-resumo entradas">
-            <h3>Entradas</h3>
-            <p>+ R$ 12.300,00</p>
+    <div class="form-card">
+        <h3>Novo Lançamento</h3>
+        <div class="form-group">
+            <label for="desc">Descrição</label>
+            <input type="text" id="desc" class="form-control" placeholder="Ex: Salário, Mercado, Aluguel">
         </div>
-        <div class="box-resumo saidas">
-            <h3>Saídas</h3>
-            <p>- R$ 3.850,00</p>
+        <div class="form-group">
+            <label for="valor">Valor (R$)</label>
+            <input type="number" id="valor" step="0.01" class="form-control" placeholder="0.00">
+        </div>
+        <div class="botoes-tipo">
+            <button type="button" id="btnEntrada" class="btn-tipo active-receita" onclick="selecionarTipo('receita')">Entrada (+)</button>
+            <button type="button" id="btnSaida" class="btn-tipo" onclick="selecionarTipo('despesa')">Saída (-)</button>
+        </div>
+        <button class="btn-salvar" onclick="adicionarLancamento()">Adicionar Lançamento</button>
+    </div>
+
+    <div class="historico-card">
+        <h3>Extrato Recente</h3>
+        <div id="listaTransacoes" class="lista-transacoes">
+            <div style="text-align: center; color: #64748b; font-size: 12px; padding: 10px;">Nenhum lançamento cadastrado.</div>
         </div>
     </div>
 
-    <div class="menu-navegacao">
-        <button class="btn-menu ativo" onclick="irPara('interface')">
-            <span>Dashboard</span>
-            <span>&rarr;</span>
-        </button>
-        <button class="btn-menu" onclick="irPara('extrato')">
-            <span>Extrato Detalhado</span>
-            <span>&rarr;</span>
-        </button>
-        <button class="btn-menu" onclick="irPara('grafico')">
-            <span>Relatórios & Gráficos</span>
-            <span>&rarr;</span>
-        </button>
-        <button class="btn-menu" onclick="irPara('metas')">
-            <span>Metas Financeiras</span>
-            <span>&rarr;</span>
-        </button>
-        <button class="btn-menu" onclick="irPara('config')">
-            <span>Configurações</span>
-            <span>&rarr;</span>
-        </button>
+    <div class="menu-bottom">
+        <button class="menu-btn active" onclick="navegar('interface')">🏠 Início</button>
+        <button class="menu-btn" onclick="navegar('categorias')">📁 Categorias</button>
+        <button class="menu-btn" onclick="navegar('relatorio')">📊 Relatórios</button>
+        <button class="menu-btn" onclick="navegar('metas')">🎯 Metas</button>
+        <button class="menu-btn" onclick="navegar('config')">⚙️ Ajustes</button>
     </div>
 
     <script>
-        function irPara(nomeTela) {
+        let modalidade = 'receita';
+        let registros = JSON.parse(localStorage.getItem('fin_registros') || '[]');
+
+        function selecionarTipo(tipo) {
+            modalidade = tipo;
+            document.getElementById('btnEntrada').className = tipo === 'receita' ? 'btn-tipo active-receita' : 'btn-tipo';
+            document.getElementById('btnSaida').className = tipo === 'despesa' ? 'btn-tipo active-despesa' : 'btn-tipo';
+        }
+
+        function adicionarLancamento() {
+            const desc = document.getElementById('desc').value.trim();
+            const val = parseFloat(document.getElementById('valor').value);
+
+            if (!desc || isNaN(val) || val <= 0) {
+                alert('Preencha uma descrição e um valor válido!');
+                return;
+            }
+
+            const novoItem = { id: Date.now(), desc: desc, val: val, tipo: modalidade, data: new Date().toLocaleDateString('pt-BR') };
+            registros.unshift(novoItem);
+            localStorage.setItem('fin_registros', JSON.stringify(registros));
+
+            document.getElementById('desc').value = '';
+            document.getElementById('valor').value = '';
+
+            atualizar();
+
             if (window.IsaacBridge) {
-                IsaacBridge.postMessage(JSON.stringify({'acao': 'ir_tela', 'valor': nomeTela}));
+                IsaacBridge.postMessage(JSON.stringify({ 'acao': 'salvar_lancamento', 'valor': `${desc}|${val}|${modalidade}` }));
             }
         }
+
+        function remover(id) {
+            registros = registros.filter(item => item.id !== id);
+            localStorage.setItem('fin_registros', JSON.stringify(registros));
+            atualizar();
+        }
+
+        function atualizar() {
+            const container = document.getElementById('listaTransacoes');
+            let totalEntradas = 0, totalSaidas = 0;
+
+            if (registros.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #64748b; font-size: 12px; padding: 10px;">Nenhum lançamento cadastrado.</div>';
+            } else {
+                let html = '';
+                registros.forEach(item => {
+                    if (item.tipo === 'receita') totalEntradas += item.val;
+                    else totalSaidas += item.val;
+
+                    const cor = item.tipo === 'receita' ? '#4ade80' : '#f87171';
+                    const sinal = item.tipo === 'receita' ? '+' : '-';
+
+                    html += `
+                        <div class="item-transacao ${item.tipo}">
+                            <div class="info-transacao">
+                                <h5>${item.desc}</h5>
+                                <span>${item.data}</span>
+                            </div>
+                            <div style="display:flex; align-items:center;">
+                                <span class="valor-transacao" style="color: ${cor}">${sinal} R$ ${item.val.toFixed(2)}</span>
+                                <button class="btn-del" onclick="remover(${item.id})">✕</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+
+            const saldo = totalEntradas - totalSaidas;
+            document.getElementById('saldoTotal').innerText = `R$ ${saldo.toFixed(2)}`;
+            document.getElementById('totalReceitas').innerText = `+ R$ ${totalEntradas.toFixed(2)}`;
+            document.getElementById('totalDespesas').innerText = `- R$ ${totalSaidas.toFixed(2)}`;
+        }
+
+        function navegar(tela) {
+            if (window.IsaacBridge) {
+                IsaacBridge.postMessage(JSON.stringify({ 'acao': 'ir_tela', 'valor': tela }));
+            }
+        }
+
+        atualizar();
     </script>
 </body>
 </html>
