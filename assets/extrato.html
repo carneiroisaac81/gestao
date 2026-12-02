@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<meta charset='UTF-8'>
+</head>
+<body style='background-color:white; margin:0; padding:10px;'>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Financeira - Extrato</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; }
+        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+        .header h1 { font-size: 20px; color: #38bdf8; }
+        .btn-voltar { background: #334155; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+        
+        .lista-transacoes { display: flex; flex-direction: column; gap: 12px; }
+        .item-transacao { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .info-item h4 { font-size: 15px; color: #f8fafc; }
+        .info-item span { font-size: 12px; color: #94a3b8; }
+        .valor-item { font-size: 16px; font-weight: bold; }
+        .valor-item.positivo { color: #10b981; }
+        .valor-item.negativo { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Extrato de Transações</h1>
+        <button class="btn-voltar" onclick="voltar()">Voltar</button>
+    </div>
+
+    <div class="lista-transacoes">
+        <div class="item-transacao">
+            <div class="info-item">
+                <h4>Salário Mensal</h4>
+                <span>10/05/2024 • Depósito</span>
+            </div>
+            <div class="valor-item positivo">+ R$ 8.500,00</div>
+        </div>
+        <div class="item-transacao">
+            <div class="info-item">
+                <h4>Supermercado</h4>
+                <span>12/05/2024 • Alimentação</span>
+            </div>
+            <div class="valor-item negativo">- R$ 1.240,50</div>
+        </div>
+        <div class="item-transacao">
+            <div class="info-item">
+                <h4>Conta de Luz</h4>
+                <span>15/05/2024 • Utilitários</span>
+            </div>
+            <div class="valor-item negativo">- R$ 310,00</div>
+        </div>
+        <div class="item-transacao">
+            <div class="info-item">
+                <h4>Projeto Freelance</h4>
+                <span>18/05/2024 • Servicos</span>
+            </div>
+            <div class="valor-item positivo">+ R$ 3.800,00</div>
+        </div>
+        <div class="item-transacao">
+            <div class="info-item">
+                <h4>Assinatura Streaming</h4>
+                <span>20/05/2024 • Entretenimento</span>
+            </div>
+            <div class="valor-item negativo">- R$ 55,90</div>
+        </div>
+    </div>
+
+    <script>
+        function voltar() {
+            if (window.IsaacBridge) {
+                IsaacBridge.postMessage(JSON.stringify({'acao': 'ir_tela', 'valor': 'interface'}));
+            }
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
