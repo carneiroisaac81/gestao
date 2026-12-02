@@ -20,7 +20,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
-          java-version: '17'
+          java-version: '21'
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -28,6 +28,9 @@ jobs:
           flutter-version: '3.29.3'
           channel: 'stable'
           cache: true
+
+      - name: Configurar Java no Flutter
+        run: flutter config --jdk-dir="$JAVA_HOME"
 
       - name: Verificar versoes
         run: |
@@ -54,9 +57,15 @@ jobs:
 
       - name: Inicializar Plataforma Android
         run: |
-          if [ ! -d "android" ]; then
+          if [ ! -f "android/gradle/wrapper/gradle-wrapper.properties" ] || [ ! -f "android/gradlew" ]; then
             flutter create --org com.isaacx --project-name gestofinanceira --no-pub --platforms=android .
           fi
+
+      - name: Verificar Gradle
+        run: |
+          cat android/gradle/wrapper/gradle-wrapper.properties
+          cd android
+          bash gradlew --version
 
       - name: Limpar compilacao anterior
         run: flutter clean
