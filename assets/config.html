@@ -10,86 +10,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestão Financeira - Configurações</title>
+    <title>Gestão Financeira - Ajustes</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; }
-        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-        .header h1 { font-size: 20px; color: #38bdf8; }
-        .btn-voltar { background: #334155; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Roboto, sans-serif; padding: 16px; padding-bottom: 80px; }
         
-        .secao-config { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; margin-bottom: 15px; }
-        .secao-config h3 { font-size: 15px; color: #38bdf8; margin-bottom: 12px; }
+        .nav-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .nav-top h1 { font-size: 20px; color: #38bdf8; font-weight: bold; }
         
-        .opcoes-lista { display: flex; flex-direction: column; gap: 12px; }
-        .opcao-item { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #f8fafc; }
+        .config-card { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 16px; margin-bottom: 16px; }
+        .config-card h3 { font-size: 15px; color: #38bdf8; margin-bottom: 12px; }
         
-        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #334155; transition: .3s; border-radius: 24px; }
-        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
-        input:checked + .slider { background-color: #0284c7; }
-        input:checked + .slider:before { transform: translateX(20px); }
-
-        .btn-perigo { width: 100%; background: #ef4444; color: white; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .opcao-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #334155; }
+        .opcao-row:last-child { border-bottom: none; }
+        .opcao-info h5 { font-size: 14px; color: white; }
+        .opcao-info p { font-size: 11px; color: #94a3b8; }
+        
+        .btn-acao { background: #334155; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: bold; }
+        .btn-perigo { background: #991b1b; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; }
+        
+        .menu-bottom { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; display: flex; justify-content: space-around; padding: 10px 0; }
+        .menu-btn { background: none; border: none; color: #94a3b8; font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .menu-btn.active { color: #38bdf8; font-weight: bold; }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>Configurações</h1>
-        <button class="btn-voltar" onclick="voltar()">Voltar</button>
+    <div class="nav-top">
+        <h1>Configurações do App</h1>
+        <span style="font-size: 12px; color: #94a3b8;">Tela 5 de 5</span>
     </div>
 
-    <div class="secao-config">
-        <h3>Preferências da Conta</h3>
-        <div class="opcoes-lista">
-            <div class="opcao-item">
-                <span>Notificações Push</span>
-                <label class="switch">
-                    <input type="checkbox" checked>
-                    <span class="slider"></span>
-                </label>
+    <div class="config-card">
+        <h3>Preferências do Sistema</h3>
+        <div class="opcao-row">
+            <div class="opcao-info">
+                <h5>Moeda Padrão</h5>
+                <p>Real Brasileiro (BRL R$)</p>
             </div>
-            <div class="opcao-item">
-                <span>Modo Escuro</span>
-                <label class="switch">
-                    <input type="checkbox" checked>
-                    <span class="slider"></span>
-                </label>
+            <button class="btn-acao" onclick="alert('Moeda padrão fixada em BRL.')">Alterar</button>
+        </div>
+        <div class="opcao-row">
+            <div class="opcao-info">
+                <h5>Notificações de Teto</h5>
+                <p>Alertar ao atingir 80% do limite</p>
             </div>
-            <div class="opcao-item">
-                <span>Autenticação Biométrica</span>
-                <label class="switch">
-                    <input type="checkbox">
-                    <span class="slider"></span>
-                </label>
-            </div>
+            <button class="btn-acao" onclick="toggleNotificacoes(this)">Ativo</button>
         </div>
     </div>
 
-    <div class="secao-config">
-        <h3>Moeda e Região</h3>
-        <div class="opcoes-lista">
-            <div class="opcao-item">
-                <span>Moeda Principal</span>
-                <span style="color: #94a3b8;">BRL (R$)</span>
-            </div>
-            <div class="opcao-item">
-                <span>Idioma</span>
-                <span style="color: #94a3b8;">Português (BR)</span>
-            </div>
-        </div>
+    <div class="config-card">
+        <h3>Gerenciamento de Dados</h3>
+        <p style="font-size: 12px; color: #94a3b8; margin-bottom: 10px;">Limpar os dados apaga todos os seus lançamentos, categorias e metas salvos no aplicativo.</p>
+        <button class="btn-perigo" onclick="limparDados()">Zerar Todos os Dados</button>
     </div>
 
-    <div class="secao-config">
-        <h3>Dados e Privacidade</h3>
-        <button class="btn-perigo" onclick="voltar()">Sair da Conta</button>
+    <div class="menu-bottom">
+        <button class="menu-btn" onclick="navegar('interface')">🏠 Início</button>
+        <button class="menu-btn" onclick="navegar('categorias')">📁 Categorias</button>
+        <button class="menu-btn" onclick="navegar('relatorio')">📊 Relatórios</button>
+        <button class="menu-btn" onclick="navegar('metas')">🎯 Metas</button>
+        <button class="menu-btn active" onclick="navegar('config')">⚙️ Ajustes</button>
     </div>
 
     <script>
-        function voltar() {
+        function toggleNotificacoes(btn) {
+            if (btn.innerText === 'Ativo') {
+                btn.innerText = 'Inativo';
+                btn.style.background = '#475569';
+            } else {
+                btn.innerText = 'Ativo';
+                btn.style.background = '#334155';
+            }
+        }
+
+        function limparDados() {
+            if (confirm('Tem certeza de que deseja apagar todos os dados financeiros registrados?')) {
+                localStorage.removeItem('fin_registros');
+                localStorage.removeItem('fin_categorias');
+                localStorage.removeItem('fin_metas');
+                alert('Todos os dados foram resetados com sucesso!');
+                navegar('interface');
+            }
+        }
+
+        function navegar(tela) {
             if (window.IsaacBridge) {
-                IsaacBridge.postMessage(JSON.stringify({'acao': 'ir_tela', 'valor': 'interface'}));
+                IsaacBridge.postMessage(JSON.stringify({ 'acao': 'ir_tela', 'valor': tela }));
             }
         }
     </script>
