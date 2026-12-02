@@ -1,19 +1,16 @@
 entrada = input()
-
 if '|' in entrada:
     acao, valor = entrada.split('|', 1)
     if acao == 'ir_tela':
         print(f'mudar_tela:{valor}')
     elif acao == 'nav_interface':
         print('mudar_tela:interface')
-else:
-    if 'extrato' in entrada:
-        print('mudar_tela:extrato')
-    elif 'interface' in entrada:
-        print('mudar_tela:interface')
-    elif 'grafico' in entrada:
-        print('mudar_tela:grafico')
-    elif 'metas' in entrada:
-        print('mudar_tela:metas')
-    elif 'config' in entrada:
-        print('mudar_tela:config')
+    elif acao == 'salvar_lancamento':
+        dados = valor.split('|')
+        if len(dados) == 3:
+            item_desc = dados[0]
+            item_val = dados[1]
+            item_tipo = dados[2]
+            print(f'info:Lancamento registrado: {item_desc} - R$ {item_val} ({item_tipo})')
+    elif acao == 'salvar_categoria':
+        dados = valor.split('|')
