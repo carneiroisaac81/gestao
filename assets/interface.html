@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<meta charset='UTF-8'>
+</head>
+<body style='background-color:white; margin:0; padding:10px;'>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Financeira - Dashboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; }
+        .header { text-align: center; margin-bottom: 25px; }
+        .header h1 { font-size: 24px; color: #38bdf8; }
+        .header p { color: #94a3b8; font-size: 14px; margin-top: 4px; }
+        
+        .card-saldo { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 16px; padding: 20px; text-align: center; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .card-saldo span { font-size: 14px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+        .card-saldo h2 { font-size: 32px; color: #10b981; margin-top: 5px; }
+        
+        .grid-resumo { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .box-resumo { background: #1e293b; border-radius: 12px; padding: 15px; border: 1px solid #334155; }
+        .box-resumo.entradas h3 { color: #10b981; font-size: 14px; }
+        .box-resumo.saidas h3 { color: #ef4444; font-size: 14px; }
+        .box-resumo p { font-size: 18px; font-weight: bold; margin-top: 5px; }
+        
+        .menu-navegacao { display: flex; flex-direction: column; gap: 12px; }
+        .btn-menu { background: #334155; color: #f8fafc; border: none; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: background 0.2s; }
+        .btn-menu:active { background: #0284c7; }
+        .btn-menu.ativo { background: #0284c7; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Financeiro Pro</h1>
+        <p>Visão Geral das Suas Finanças</p>
+    </div>
+
+    <div class="card-saldo">
+        <span>Saldo Total</span>
+        <h2>R$ 8.450,00</h2>
+    </div>
+
+    <div class="grid-resumo">
+        <div class="box-resumo entradas">
+            <h3>Entradas</h3>
+            <p>+ R$ 12.300,00</p>
+        </div>
+        <div class="box-resumo saidas">
+            <h3>Saídas</h3>
+            <p>- R$ 3.850,00</p>
+        </div>
+    </div>
+
+    <div class="menu-navegacao">
+        <button class="btn-menu ativo" onclick="irPara('interface')">
+            <span>Dashboard</span>
+            <span>&rarr;</span>
+        </button>
+        <button class="btn-menu" onclick="irPara('extrato')">
+            <span>Extrato Detalhado</span>
+            <span>&rarr;</span>
+        </button>
+        <button class="btn-menu" onclick="irPara('grafico')">
+            <span>Relatórios & Gráficos</span>
+            <span>&rarr;</span>
+        </button>
+        <button class="btn-menu" onclick="irPara('metas')">
+            <span>Metas Financeiras</span>
+            <span>&rarr;</span>
+        </button>
+        <button class="btn-menu" onclick="irPara('config')">
+            <span>Configurações</span>
+            <span>&rarr;</span>
+        </button>
+    </div>
+
+    <script>
+        function irPara(nomeTela) {
+            if (window.IsaacBridge) {
+                IsaacBridge.postMessage(JSON.stringify({'acao': 'ir_tela', 'valor': nomeTela}));
+            }
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
